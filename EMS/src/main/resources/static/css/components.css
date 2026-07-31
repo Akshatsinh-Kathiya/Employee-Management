@@ -1,0 +1,1226 @@
+/* ===========================================================================
+   Components
+   ---------------------------------------------------------------------------
+   One block per component, each self-contained and driven only by tokens.
+   Interactive elements share a common feel: a 1px lift and a slight scale on
+   press, transitions in the 90-260ms range, and a focus ring that is never
+   suppressed.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+.btn {
+  --btn-height: 2.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--btn-height);
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-instant) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+/* The press response is a 1px scale-down rather than a shadow change: it reads
+   as physical at any size and costs nothing to composite. */
+.btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:active:not(:disabled) {
+  background: var(--accent-active);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+/* Lowest-emphasis action: no fill until hovered. For toolbar and row actions
+   where several buttons sit together and none should dominate. */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* Destructive actions are outlined rather than filled red. A row of solid red
+   buttons trains people to ignore the colour; an outline keeps the warning for
+   the moment of the click, and the confirmation dialog carries the weight. */
+.btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+}
+
+.btn-danger-solid {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-danger-solid:hover:not(:disabled) {
+  background: var(--danger-hover);
+}
+
+.btn-sm {
+  --btn-height: 1.875rem;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.btn-lg {
+  --btn-height: 2.875rem;
+  padding: 0 var(--space-7);
+  font-size: var(--text-md);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Square icon-only button. `aria-label` is mandatory on these - enforced by
+   review, not by CSS, but noted here because it is easy to forget. */
+.btn-icon {
+  padding: 0;
+  width: var(--btn-height);
+  min-width: var(--btn-height);
+}
+
+/* Spinner state. The label is hidden rather than replaced so the button keeps
+   its width and the layout does not jump mid-request. */
+.btn.is-loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn.is-loading > * {
+  visibility: hidden;
+}
+
+.btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 0.6s linear infinite;
+}
+
+.btn-primary.is-loading::after,
+.btn-danger-solid.is-loading::after {
+  border-color: rgba(255, 255, 255, 0.9);
+  border-top-color: transparent;
+}
+
+.btn-secondary.is-loading::after,
+.btn-ghost.is-loading::after,
+.btn-danger.is-loading::after {
+  border-color: var(--text-secondary);
+  border-top-color: transparent;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Cards
+   --------------------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--separator);
+}
+
+.card-header-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+}
+
+.card-header-hint {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.card-body {
+  padding: var(--space-6);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--separator);
+  background: var(--surface-subtle);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+/* ---------------------------------------------------------------------------
+   Forms
+   --------------------------------------------------------------------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.form-grid-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Spans both columns, for a field that needs the full width (address line,
+   textarea) inside an otherwise two-column form. */
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.field-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  letter-spacing: var(--tracking-snug);
+}
+
+.field-required::after {
+  content: "*";
+  margin-left: 0.2em;
+  color: var(--danger);
+}
+
+.field-hint {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  line-height: var(--leading-snug);
+}
+
+/* Reserves no space when empty, so the form does not shift as errors appear -
+   the message replaces the hint slot beneath the input. */
+.field-error {
+  display: none;
+  font-size: var(--text-xs);
+  color: var(--danger);
+  line-height: var(--leading-snug);
+}
+
+.field.has-error .field-error {
+  display: block;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 2.625rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: var(--text-base);
+  letter-spacing: var(--tracking-snug);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.input:hover:not(:disabled):not([readonly]),
+.select:hover:not(:disabled),
+.textarea:hover:not(:disabled):not([readonly]) {
+  border-color: var(--border-strong);
+}
+
+/* A tinted ring rather than a hard outline: it marks the active field clearly
+   without the boxed-in look of a 2px border, and it animates cleanly. */
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3.5px var(--accent-ring);
+}
+
+.field.has-error .input,
+.field.has-error .select,
+.field.has-error .textarea {
+  border-color: var(--danger);
+}
+
+.field.has-error .input:focus,
+.field.has-error .select:focus,
+.field.has-error .textarea:focus {
+  box-shadow: 0 0 0 3.5px var(--danger-tint);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled,
+.input[readonly] {
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.textarea {
+  min-height: 6rem;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+  line-height: var(--leading-normal);
+}
+
+/* Native select arrow is replaced with an inline SVG data URI - the only way to
+   restyle it consistently, and permitted by the CSP since `img-src` allows
+   `data:`. Both theme variants are supplied because the arrow colour has to
+   flip with the text colour. */
+.select {
+  appearance: none;
+  padding-right: var(--space-8);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] .select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23a1a1a6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23a1a1a6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  }
+}
+
+/* Search input with a leading magnifier. The icon is a background image so it
+   cannot intercept the click, and the left padding keeps text clear of it. */
+.input-search {
+  padding-left: var(--space-9);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='6.75' cy='6.75' r='4.75'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left var(--space-4) center;
+}
+
+:root[data-theme="dark"] .input-search {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23a1a1a6' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='6.75' cy='6.75' r='4.75'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .input-search {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23a1a1a6' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='6.75' cy='6.75' r='4.75'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+/* Password field with a reveal toggle sitting inside the input's trailing edge. */
+.input-affix {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-affix .input {
+  padding-right: 4.25rem;
+}
+
+.input-affix-action {
+  position: absolute;
+  right: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  transition: color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.input-affix-action:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* Password strength meter. The fill width is driven by a custom property set
+   from JavaScript via CSSOM, which keeps the CSP free of inline styles. */
+.strength {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.strength-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.strength-fill {
+  --strength-width: 0%;
+  --strength-color: var(--danger);
+  width: var(--strength-width);
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--strength-color);
+  transition: width var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out);
+}
+
+.strength-label {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+/* Checkbox / radio rows sized for a comfortable pointer target. */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.check input[type="checkbox"],
+.check input[type="radio"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Badges
+   ---------------------------------------------------------------------------
+   Status is carried by a dot plus a word, never by colour alone - colour-blind
+   readers and greyscale printouts both need the label.
+   --------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.1875rem var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-tint);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-normal);
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentcolor;
+  flex: none;
+}
+
+.badge-plain::before {
+  display: none;
+}
+
+.badge-active {
+  background: var(--success-tint);
+  color: var(--success);
+}
+
+.badge-pending {
+  background: var(--warning-tint);
+  color: var(--warning);
+}
+
+.badge-inactive {
+  background: var(--neutral-tint);
+  color: var(--text-secondary);
+}
+
+.badge-rejected {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.badge-admin {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Avatar
+   --------------------------------------------------------------------------- */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-normal);
+  flex: none;
+  user-select: none;
+}
+
+.avatar-lg {
+  width: 4rem;
+  height: 4rem;
+  font-size: var(--text-lg);
+}
+
+.avatar-sm {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: var(--text-2xs);
+}
+
+/* ---------------------------------------------------------------------------
+   Data table
+   ---------------------------------------------------------------------------
+   Wrapped in an overflow container so a wide table scrolls inside its own card
+   instead of forcing the whole page sideways.
+   --------------------------------------------------------------------------- */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  min-width: 46rem;
+  font-size: var(--text-sm);
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-content);
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--separator);
+  color: var(--text-tertiary);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th.is-sortable {
+  padding: 0;
+}
+
+.table th.is-sortable button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.table th.is-sortable button:hover {
+  color: var(--text);
+}
+
+.table th[aria-sort] button {
+  color: var(--text);
+}
+
+.sort-caret {
+  font-size: 0.6em;
+  opacity: 0.85;
+}
+
+.table tbody td {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--separator);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.table .cell-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cell-person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.cell-person-name {
+  font-weight: var(--weight-medium);
+  color: var(--text);
+}
+
+.cell-person-meta {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+/* ---------------------------------------------------------------------------
+   Definition list, for read-only record sections
+   --------------------------------------------------------------------------- */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-5) var(--space-6);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.detail-label {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.detail-value {
+  font-size: var(--text-base);
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.detail-value.is-empty {
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+/* Marks a value the current user cannot change, with a tooltip explaining why.
+   Communicating "read-only" only by disabling an input leaves people hunting
+   for the edit button that does not exist. */
+.detail-value.is-locked {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lock-hint {
+  font-size: var(--text-2xs);
+  color: var(--text-tertiary);
+  padding: 0.0625rem var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Stat tile
+   --------------------------------------------------------------------------- */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-6);
+}
+
+.stat-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.stat-value {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-meta {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* These variant classes are selected at runtime by string interpolation -
+   `stat-dot-${tile.dot}`, `toast-${variant}`, `alert-${variant}`,
+   `avatar-${size}` - so a text search for the literal class name finds nothing.
+   They are live; do not prune them as dead code. */
+.stat-dot-active { background: var(--success); }
+.stat-dot-pending { background: var(--warning); }
+.stat-dot-inactive { background: var(--text-tertiary); }
+.stat-dot-rejected { background: var(--danger); }
+.stat-dot-accent { background: var(--accent); }
+
+/* ---------------------------------------------------------------------------
+   Horizontal bar chart (department headcount)
+   --------------------------------------------------------------------------- */
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9rem) 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.bar-name {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.bar-fill {
+  --bar-width: 0%;
+  width: var(--bar-width);
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  /* Grows in on first paint so the chart animates rather than appearing. */
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.bar-value {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  min-width: 2ch;
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------------------
+   Empty and error states
+   --------------------------------------------------------------------------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--text-tertiary);
+  font-size: var(--text-lg);
+}
+
+.empty-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.empty-text {
+  max-width: 26rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* Inline banner for form-level failures and status notices. */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.alert-danger {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.alert-warning {
+  background: var(--warning-tint);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.alert-success {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.alert-info {
+  background: var(--info-tint);
+  border-color: var(--info);
+  color: var(--info);
+}
+
+.alert-title {
+  font-weight: var(--weight-semibold);
+}
+
+.alert-icon {
+  flex: none;
+  font-weight: var(--weight-bold);
+}
+
+/* ---------------------------------------------------------------------------
+   Skeleton loading
+   ---------------------------------------------------------------------------
+   Preferred over a spinner for content areas: it holds the eventual layout, so
+   the page does not reflow when data lands.
+   --------------------------------------------------------------------------- */
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-sheen) 37%,
+    var(--skeleton-base) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-sheen 1.4s ease-in-out infinite;
+}
+
+.skeleton-text {
+  height: 0.75rem;
+  margin: 0.28rem 0;
+}
+
+.skeleton-title {
+  height: 1.25rem;
+  width: 40%;
+}
+
+.skeleton-row {
+  height: 3.25rem;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-tile {
+  height: 6.5rem;
+  border-radius: var(--radius-xl);
+}
+
+@keyframes skeleton-sheen {
+  from { background-position: 100% 50%; }
+  to { background-position: 0 50%; }
+}
+
+/* ---------------------------------------------------------------------------
+   Modal dialog
+   --------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background: var(--backdrop);
+  /* Frosting the backdrop is the one place a blur genuinely helps: it pushes
+     the page behind out of focus so attention lands on the dialog. */
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  animation: fade-in var(--duration-fast) var(--ease-out);
+  overflow-y: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 32rem;
+  max-height: calc(100dvh - var(--space-9));
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  /* The spring curve gives the dialog a slight overshoot, which is what makes
+     it feel placed rather than pasted. */
+  animation: modal-in var(--duration-normal) var(--ease-spring);
+}
+
+.modal-wide {
+  max-width: 44rem;
+}
+
+.modal-header {
+  padding: var(--space-6) var(--space-6) var(--space-4);
+}
+
+.modal-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.modal-description {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.modal-body {
+  padding: 0 var(--space-6) var(--space-5);
+  overflow-y: auto;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Toasts
+   ---------------------------------------------------------------------------
+   The container is a polite live region so screen readers announce a toast
+   without interrupting whatever they are currently reading.
+   --------------------------------------------------------------------------- */
+.toast-stack {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: min(24rem, calc(100vw - var(--space-8)));
+  /* Lets clicks through the gaps between toasts to the page underneath. */
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  pointer-events: auto;
+  animation: toast-in var(--duration-normal) var(--ease-spring);
+}
+
+.toast.is-leaving {
+  animation: toast-out var(--duration-fast) var(--ease-out) forwards;
+}
+
+/* A 3px coloured spine rather than a fully tinted card: the meaning is legible
+   at a glance and the text stays on a neutral background at full contrast. */
+.toast::before {
+  content: "";
+  align-self: stretch;
+  width: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  flex: none;
+}
+
+.toast-success::before { background: var(--success); }
+.toast-error::before { background: var(--danger); }
+.toast-warning::before { background: var(--warning); }
+.toast-info::before { background: var(--info); }
+
+.toast-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.toast-title {
+  font-weight: var(--weight-semibold);
+}
+
+.toast-message {
+  margin-top: var(--space-1);
+  color: var(--text-secondary);
+  overflow-wrap: break-word;
+}
+
+.toast-close {
+  padding: 0 var(--space-1);
+  color: var(--text-tertiary);
+  font-size: var(--text-md);
+  line-height: 1;
+  flex: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.toast-close:hover {
+  color: var(--text);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(16px) scale(0.97);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Pagination
+   --------------------------------------------------------------------------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--separator);
+}
+
+.pagination-summary {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------------------------------------------------------------------------
+   Theme toggle
+   --------------------------------------------------------------------------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-normal) var(--ease-spring);
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.theme-toggle:active {
+  transform: scale(0.92);
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Small screens
+   --------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .card-body,
+  .card-header {
+    padding: var(--space-5);
+  }
+
+  .card-footer {
+    padding: var(--space-4) var(--space-5);
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .toast-stack {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+    max-width: none;
+  }
+
+  .bar-row {
+    grid-template-columns: minmax(4.5rem, 7rem) 1fr auto;
+    gap: var(--space-3);
+  }
+}

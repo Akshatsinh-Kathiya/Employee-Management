@@ -1,0 +1,56 @@
+#
+# Test configuration.
+#
+# H2 in MySQL compatibility mode rather than a real MySQL instance or a
+# Testcontainer: the suite has to run on a clean checkout with nothing installed
+# and no Docker daemon. Every query in the application is either JPQL, a Criteria
+# specification, or a Spring Data derived method - none of it is vendor-specific
+# SQL - so H2 exercises the same code paths. The one place that could have been
+# vendor-specific (the employee ID counter) is deliberately a locked counter row
+# instead of a native string-parsing query, precisely so it is portable.
+#
+spring:
+  datasource:
+    url: jdbc:h2:mem:ems-test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    # The dialect is deliberately not set: Hibernate 6 detects it from the
+    # connection, and stating it explicitly only earns a deprecation warning.
+    open-in-view: false
+
+  sql:
+    init:
+      mode: never
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+
+ems:
+  security:
+    # 4 is the minimum BCrypt cost. Production uses 12; at that strength the
+    # dozens of hashes this suite computes would add minutes to every run, and
+    # the cost factor is not what any of these tests are checking.
+    bcrypt-strength: 4
+    login-max-attempts: 3
+    login-lockout: PT2M
+
+  bootstrap-admin:
+    email: bootstrap.admin@ems.test
+    password: BootstrapAdmin1
+    first-name: Bootstrap
+    last-name: Administrator
+
+logging:
+  level:
+    root: WARN
+    com.hetav.ems: WARN
+    org.springframework: WARN
+    org.hibernate: WARN

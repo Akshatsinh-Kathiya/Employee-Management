@@ -1,0 +1,289 @@
+/* ===========================================================================
+   Sign-in and registration screens
+   =========================================================================== */
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------------------------------------------------------------------------
+   Left panel: the marketing/brand half
+   ---------------------------------------------------------------------------
+   Two very large, very soft radial gradients over the accent colour. Kept at
+   low opacity and huge radii so the result reads as ambient light rather than
+   as a graphic - the moment the gradient becomes identifiable it starts to look
+   like a template.
+   --------------------------------------------------------------------------- */
+.auth-aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-9) var(--space-8);
+  overflow: hidden;
+  background: var(--surface-sunken);
+  border-right: 1px solid var(--border);
+}
+
+.auth-aside::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 12%, var(--accent-tint) 0%, transparent 46%),
+    radial-gradient(circle at 82% 78%, var(--accent-tint) 0%, transparent 52%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.auth-aside > * {
+  position: relative;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.auth-brand:hover {
+  text-decoration: none;
+  color: var(--text);
+}
+
+.auth-pitch {
+  max-width: 30rem;
+}
+
+.auth-headline {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.auth-subhead {
+  margin-top: var(--space-5);
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+.auth-points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.auth-point {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-snug);
+}
+
+.auth-point-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  flex: none;
+}
+
+.auth-footnote {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+/* ---------------------------------------------------------------------------
+   Right panel: the form half
+   --------------------------------------------------------------------------- */
+.auth-main {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) var(--space-7) var(--space-9);
+  overflow-y: auto;
+}
+
+.auth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  min-height: 2.5rem;
+}
+
+/* Shown only on narrow screens, where the aside is hidden and the form panel
+   has to carry the brand itself. */
+.auth-mobile-brand {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+  margin-right: auto;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: var(--auth-card-max);
+  margin: auto;
+  padding-block: var(--space-8);
+}
+
+/* The registration form needs more room for its two-column layout. */
+.auth-panel-wide {
+  max-width: 34rem;
+}
+
+.auth-heading {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.auth-sub {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+/* Groups a labelled subsection inside the registration form. */
+.auth-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.auth-group-title {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.auth-alt {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--separator);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Post-registration confirmation
+   ---------------------------------------------------------------------------
+   Replaces the form in place rather than navigating to a separate page: the
+   applicant stays where they are and reads the outcome, with no back-button
+   trap that would resubmit the form.
+   --------------------------------------------------------------------------- */
+.auth-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: center;
+  animation: view-in var(--duration-slow) var(--ease-out);
+}
+
+.auth-done-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--success-tint);
+  color: var(--success);
+}
+
+.auth-done-mark svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.auth-done-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.auth-done-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 24rem;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================================================================
+   Responsive
+   =========================================================================== */
+
+/* Below 1024px the brand half costs more than it earns, so the form takes the
+   full width and the brand collapses into the top bar. */
+@media (max-width: 1024px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-aside {
+    display: none;
+  }
+
+  .auth-mobile-brand {
+    display: flex;
+  }
+
+  .auth-main {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-main {
+    padding: var(--space-4) var(--space-4) var(--space-8);
+  }
+
+  .auth-panel {
+    padding-block: var(--space-6);
+  }
+
+  .auth-headline {
+    font-size: var(--text-2xl);
+  }
+}

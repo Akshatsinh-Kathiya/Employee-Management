@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Employee Management System">
+  <!-- Rounded square in the interface blue, with a simple person mark. Drawn as
+       geometry rather than text so it stays crisp at 16px favicon size. -->
+  <rect width="32" height="32" rx="8" fill="#0071e3"/>
+  <circle cx="16" cy="12.6" r="4.3" fill="#ffffff"/>
+  <path d="M7.4 25.2a8.6 8.6 0 0 1 17.2 0 1 1 0 0 1-1 1.1H8.4a1 1 0 0 1-1-1.1Z" fill="#ffffff"/>
+</svg>

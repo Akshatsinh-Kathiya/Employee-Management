@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account · Employee Management System</title>
+  <meta name="description" content="Register for access to the Employee Management System.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="/css/base.css?v=1.0.0">
+  <link rel="stylesheet" href="/css/components.css?v=1.0.0">
+  <link rel="stylesheet" href="/css/auth.css?v=1.0.0">
+
+  <script type="module" src="/js/core/theme-boot.js?v=1.0.0"></script>
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-aside">
+      <a class="auth-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">EM</span>
+        <span class="brand-text">
+          <span class="brand-name">Employee Management</span>
+          <span class="brand-sub">System</span>
+        </span>
+      </a>
+
+      <div class="auth-pitch">
+        <h1 class="auth-headline">Register once.<br>Start when approved.</h1>
+        <p class="auth-subhead">
+          Tell us who you are. An administrator reviews your registration and
+          assigns your department, role and start date before your account is
+          activated.
+        </p>
+
+        <ul class="auth-points">
+          <li class="auth-point">
+            <span class="auth-point-mark" aria-hidden="true">✓</span>
+            <span>You control your own personal details, always.</span>
+          </li>
+          <li class="auth-point">
+            <span class="auth-point-mark" aria-hidden="true">✓</span>
+            <span>Professional details are set by an administrator, so records stay accurate.</span>
+          </li>
+          <li class="auth-point">
+            <span class="auth-point-mark" aria-hidden="true">✓</span>
+            <span>You will be able to sign in as soon as your registration is approved.</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="auth-footnote">Employee Management System · Version 1.0</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-topbar">
+        <a class="auth-mobile-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">EM</span>
+          <span class="brand-name">Employee Management</span>
+        </a>
+        <div id="theme-slot"></div>
+      </div>
+
+      <div class="auth-panel auth-panel-wide">
+        <!-- The heading and form are replaced in place by the confirmation panel
+             on success, so there is no navigation and no resubmit-on-back trap. -->
+        <div id="register-root"></div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/register.js?v=1.0.0"></script>
+</body>
+</html>

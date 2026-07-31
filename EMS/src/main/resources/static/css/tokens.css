@@ -1,0 +1,272 @@
+/* ===========================================================================
+   Design tokens
+   ---------------------------------------------------------------------------
+   Every colour, size, radius, shadow and easing curve in the application is
+   declared here and nowhere else. A component that needs a new value gets a
+   token, not a literal - which is what keeps light and dark mode honest: a
+   hard-coded #fff is invisible in review and glaring at 2am in dark mode.
+
+   Palette notes. The neutrals are the Apple system greys, and the accent is
+   Apple's interface blue (#0071e3 light / #2997ff dark) because it is tuned to
+   sit on those greys without vibrating. Semantic colours come in a pair - a
+   strong tone for text and icons, a translucent tint for fills - so a badge can
+   carry meaning at 4.5:1 contrast instead of shouting in saturated colour.
+   =========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Typography -------------------------------------------------------- */
+  /* The system font stack. On macOS and iOS this resolves to SF Pro, on
+     Windows to Segoe UI Variable - so the UI always uses the font the reader's
+     OS already renders best, and there is no webfont to download. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* A 1.2-ish modular scale, rounded to whole pixels so text lands on the
+     pixel grid and stays crisp at 100% zoom. */
+  --text-2xs: 0.6875rem;  /* 11px - overline, table meta */
+  --text-xs: 0.75rem;     /* 12px - captions, badges */
+  --text-sm: 0.8125rem;   /* 13px - secondary body, table cells */
+  --text-base: 0.9375rem; /* 15px - body. Apple's default UI size */
+  --text-md: 1.0625rem;   /* 17px - emphasised body, inputs */
+  --text-lg: 1.3125rem;   /* 21px - card titles */
+  --text-xl: 1.75rem;     /* 28px - page titles */
+  --text-2xl: 2.25rem;    /* 36px - stat figures */
+  --text-3xl: 3rem;       /* 48px - auth headline */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Apple sets display sizes slightly tight and body slightly open. */
+  --tracking-tight: -0.022em;
+  --tracking-snug: -0.014em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em;
+
+  /* --- Spacing ----------------------------------------------------------- */
+  /* 4px base grid. Named by step rather than by use so a value is never
+     "the card padding" in one place and something else in another. */
+  --space-1: 0.25rem;   /* 4 */
+  --space-2: 0.5rem;    /* 8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.25rem;   /* 20 */
+  --space-6: 1.5rem;    /* 24 */
+  --space-7: 2rem;      /* 32 */
+  --space-8: 2.5rem;    /* 40 */
+  --space-9: 3rem;      /* 48 */
+  --space-10: 4rem;     /* 64 */
+  --space-11: 5rem;     /* 80 */
+
+  /* --- Radii ------------------------------------------------------------- */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-pill: 980px; /* Apple's own pill radius */
+
+  /* --- Layout ------------------------------------------------------------ */
+  --sidebar-width: 15.5rem;
+  --topbar-height: 3.75rem;
+  --content-max: 78rem;
+  --auth-card-max: 27rem;
+
+  /* --- Motion ------------------------------------------------------------ */
+  /* Two curves only. `--ease-out` for things entering or responding to a tap;
+     `--ease-spring` for anything that should feel like it has a little weight,
+     such as a modal arriving. */
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --duration-instant: 90ms;
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 420ms;
+
+  --z-content: 1;
+  --z-sticky: 20;
+  --z-sidebar: 40;
+  --z-overlay: 60;
+  --z-modal: 70;
+  --z-toast: 90;
+}
+
+/* ---------------------------------------------------------------------------
+   Light theme (default)
+   --------------------------------------------------------------------------- */
+:root,
+:root[data-theme="light"] {
+  --bg: #f5f5f7;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #fbfbfd;
+  --surface-sunken: #f0f0f3;
+  --surface-hover: rgba(0, 0, 0, 0.032);
+  --surface-active: rgba(0, 0, 0, 0.055);
+
+  /* Sidebar and topbar use a translucent fill over the page so scrolled
+     content shows through as a soft blur, the way Apple's own chrome does. */
+  --chrome-bg: rgba(251, 251, 253, 0.72);
+  --chrome-border: rgba(0, 0, 0, 0.08);
+
+  --text: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+  --text-inverted: #ffffff;
+  --text-on-accent: #ffffff;
+
+  --border: rgba(0, 0, 0, 0.09);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --separator: rgba(0, 0, 0, 0.06);
+
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-active: #006edb;
+  --accent-tint: rgba(0, 113, 227, 0.1);
+  --accent-ring: rgba(0, 113, 227, 0.32);
+
+  --success: #1d7f36;
+  --success-tint: rgba(29, 127, 54, 0.11);
+  --warning: #9a5b00;
+  --warning-tint: rgba(154, 91, 0, 0.12);
+  --danger: #c8102e;
+  --danger-hover: #b00d28;
+  --danger-tint: rgba(200, 16, 46, 0.1);
+  --info: #0062c4;
+  --info-tint: rgba(0, 98, 196, 0.1);
+  --neutral-tint: rgba(0, 0, 0, 0.06);
+
+  /* Layered, low-opacity shadows: one tight pass for the edge, one wide pass
+     for the lift. A single large blur reads as grey haze rather than depth. */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 4px 12px rgba(0, 0, 0, 0.08), 0 32px 72px rgba(0, 0, 0, 0.14);
+
+  --skeleton-base: rgba(0, 0, 0, 0.055);
+  --skeleton-sheen: rgba(0, 0, 0, 0.02);
+  --backdrop: rgba(0, 0, 0, 0.28);
+}
+
+/* ---------------------------------------------------------------------------
+   Dark theme
+   ---------------------------------------------------------------------------
+   Not an inversion. Surfaces step *up* from near-black as they come forward
+   (#000 page, #1c1c1e card, #2c2c2e raised) because in dark mode elevation
+   reads as lightness, not as shadow - shadows are nearly invisible on black.
+   Text tops out at #f5f5f7 rather than pure white, which would bloom.
+   --------------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --bg-elevated: #1c1c1e;
+  --surface: #1c1c1e;
+  --surface-subtle: #161618;
+  --surface-sunken: #0e0e10;
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --surface-active: rgba(255, 255, 255, 0.085);
+
+  --chrome-bg: rgba(22, 22, 24, 0.72);
+  --chrome-border: rgba(255, 255, 255, 0.09);
+
+  --text: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #7c7c81;
+  --text-inverted: #1d1d1f;
+  --text-on-accent: #ffffff;
+
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --separator: rgba(255, 255, 255, 0.08);
+
+  --accent: #2997ff;
+  --accent-hover: #47a6ff;
+  --accent-active: #1c8cf5;
+  --accent-tint: rgba(41, 151, 255, 0.16);
+  --accent-ring: rgba(41, 151, 255, 0.42);
+
+  --success: #45d75f;
+  --success-tint: rgba(69, 215, 95, 0.16);
+  --warning: #ffa62b;
+  --warning-tint: rgba(255, 166, 43, 0.16);
+  --danger: #ff5f52;
+  --danger-hover: #ff7268;
+  --danger-tint: rgba(255, 95, 82, 0.16);
+  --info: #64b5ff;
+  --info-tint: rgba(100, 181, 255, 0.16);
+  --neutral-tint: rgba(255, 255, 255, 0.09);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.6), 0 20px 48px rgba(0, 0, 0, 0.55);
+  --shadow-xl: 0 6px 18px rgba(0, 0, 0, 0.65), 0 36px 80px rgba(0, 0, 0, 0.6);
+
+  --skeleton-base: rgba(255, 255, 255, 0.07);
+  --skeleton-sheen: rgba(255, 255, 255, 0.03);
+  --backdrop: rgba(0, 0, 0, 0.6);
+}
+
+/* Follow the OS when the user has not chosen a theme explicitly. The
+   [data-theme] attribute above always wins, in both directions, so the in-app
+   toggle can override a dark OS back to light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #000000;
+    --bg-elevated: #1c1c1e;
+    --surface: #1c1c1e;
+    --surface-subtle: #161618;
+    --surface-sunken: #0e0e10;
+    --surface-hover: rgba(255, 255, 255, 0.055);
+    --surface-active: rgba(255, 255, 255, 0.085);
+
+    --chrome-bg: rgba(22, 22, 24, 0.72);
+    --chrome-border: rgba(255, 255, 255, 0.09);
+
+    --text: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-tertiary: #7c7c81;
+    --text-inverted: #1d1d1f;
+
+    --border: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --separator: rgba(255, 255, 255, 0.08);
+
+    --accent: #2997ff;
+    --accent-hover: #47a6ff;
+    --accent-active: #1c8cf5;
+    --accent-tint: rgba(41, 151, 255, 0.16);
+    --accent-ring: rgba(41, 151, 255, 0.42);
+
+    --success: #45d75f;
+    --success-tint: rgba(69, 215, 95, 0.16);
+    --warning: #ffa62b;
+    --warning-tint: rgba(255, 166, 43, 0.16);
+    --danger: #ff5f52;
+    --danger-hover: #ff7268;
+    --danger-tint: rgba(255, 95, 82, 0.16);
+    --info: #64b5ff;
+    --info-tint: rgba(100, 181, 255, 0.16);
+    --neutral-tint: rgba(255, 255, 255, 0.09);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.6), 0 20px 48px rgba(0, 0, 0, 0.55);
+    --shadow-xl: 0 6px 18px rgba(0, 0, 0, 0.65), 0 36px 80px rgba(0, 0, 0, 0.6);
+
+    --skeleton-base: rgba(255, 255, 255, 0.07);
+    --skeleton-sheen: rgba(255, 255, 255, 0.03);
+    --backdrop: rgba(0, 0, 0, 0.6);
+  }
+}

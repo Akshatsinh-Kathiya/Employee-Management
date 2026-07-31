@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Employee Management System</title>
+  <meta name="description" content="Sign in to the Employee Management System.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="/css/base.css?v=1.0.0">
+  <link rel="stylesheet" href="/css/components.css?v=1.0.0">
+  <link rel="stylesheet" href="/css/auth.css?v=1.0.0">
+
+  <!-- Blocking, so the saved theme is applied before the first paint and
+       dark-mode users never see a white flash. -->
+  <script type="module" src="/js/core/theme-boot.js?v=1.0.0"></script>
+</head>
+<body>
+  <div class="auth">
+    <!-- Brand half. Hidden below 1024px, where the form takes the full width. -->
+    <aside class="auth-aside">
+      <a class="auth-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">EM</span>
+        <span class="brand-text">
+          <span class="brand-name">Employee Management</span>
+          <span class="brand-sub">System</span>
+        </span>
+      </a>
+
+      <div class="auth-pitch">
+        <h1 class="auth-headline">Your team, in good order.</h1>
+        <p class="auth-subhead">
+          One place to register, review and manage everyone in the organisation —
+          with the right people seeing the right things.
+        </p>
+
+        <ul class="auth-points">
+          <li class="auth-point">
+            <span class="auth-point-mark" aria-hidden="true">1</span>
+            <span>Employees register and manage their own personal details.</span>
+          </li>
+          <li class="auth-point">
+            <span class="auth-point-mark" aria-hidden="true">2</span>
+            <span>Administrators review each registration before access is granted.</span>
+          </li>
+          <li class="auth-point">
+            <span class="auth-point-mark" aria-hidden="true">3</span>
+            <span>Every approval, change and sign-in is recorded.</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="auth-footnote">Employee Management System · Version 1.0</p>
+    </aside>
+
+    <!-- Form half -->
+    <main class="auth-main">
+      <div class="auth-topbar">
+        <a class="auth-mobile-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">EM</span>
+          <span class="brand-name">Employee Management</span>
+        </a>
+        <!-- Theme toggle is injected here by the page script. -->
+        <div id="theme-slot"></div>
+      </div>
+
+      <div class="auth-panel">
+        <h2 class="auth-heading">Sign in</h2>
+        <p class="auth-sub">Use the email address your account was registered with.</p>
+
+        <!-- Fields are built in JavaScript so the same field factory, validation
+             rules and error handling are shared with every other form in the app. -->
+        <div id="login-root"></div>
+
+        <p class="auth-alt">
+          Not registered yet? <a href="/register.html">Create an account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/login.js?v=1.0.0"></script>
+</body>
+</html>
